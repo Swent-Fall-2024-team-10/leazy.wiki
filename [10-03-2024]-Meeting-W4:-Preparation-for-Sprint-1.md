@@ -51,5 +51,11 @@ During the meeting we reviewed all requirements given in the [warmup](https://gi
 - **Firebase**: How to interact and works with Firebase?
 We’ll create a page to document the use of Firebase. Topics include: Queries, call methods (add docs, collections). See docs: https://firebase.google.com/docs/firestore (to read: add and manage data and read data), https://firebase.google.com/docs/auth
 - **GitHub and version control**: How to work with Github: https://www.youtube.com/watch?v=RGOj5yH7evk (see chapters in description of the video)
+
 - **Expo**: https://docs.expo.dev/
 - **React Native**: https://reactnative.dev/
+
+## 3. Plan Sprint 1
+
+We assign everyone tasks for Sprint 1. Here is a recap:
+<img width="1350" alt="scrum board sprint 1" src="https://github.com/user-attachments/assets/03198795-03ba-4b52-9409-6196abebad6c">
