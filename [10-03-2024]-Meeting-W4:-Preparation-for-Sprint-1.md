@@ -26,7 +26,7 @@ During the meeting we reviewed all requirements given in the [warmup](https://gi
 - **Scrum Master and Product Owner assignments for the project**:
   - W4: SM: [AdrienDeschenaux](https://github.com/AdrienDeschenaux) , PO: [mahdiatallah](https://github.com/mahdiatallah)
 
-  - W5: SM: [Shinski](https://github.com/Shinski) , PO: [userdarius](https://github.com/userdarius) 
+  - W5: SM: [userdarius](https://github.com/userdarius)  , PO: [Shinski](https://github.com/Shinski)
 
   - W6: SM: [baudoin-csp](https://github.com/baudoin-csp) , PO: [Rcc999](https://github.com/Rcc999)
 
