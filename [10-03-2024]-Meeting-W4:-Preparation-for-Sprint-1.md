@@ -21,7 +21,7 @@ During the meeting we reviewed all requirements given in the [warmup](https://gi
   4. **Release Branches:** These branches are used to prepare for a new production release. They allow for last-minute dotting of i’s and crossing t’s. Use the prefix `release/`. For example, `release/v1.0.1`.
   5. **Documentation Branches:** These branches are used to write, update, or fix documentation. Use the prefix `docs/`. For instance, `docs/api-endpoints`.
 
-- **Stand-Up meeting schedules**: Thursday 13:00-14:00 and ??
+- **Stand-Up meeting schedules**: Monday 15:00-16:00 and Thursday 13:00-14:00. 
 - **Time budget**: we can't currently establish one for everyone
 - **Scrum Master and Product Owner assignments for the project**:
   - W4: SM: [AdrienDeschenaux](https://github.com/AdrienDeschenaux) , PO: [mahdiatallah](https://github.com/mahdiatallah)
