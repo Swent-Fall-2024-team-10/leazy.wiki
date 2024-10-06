@@ -30,5 +30,5 @@ The example directory tree above gives an example of the file name format
 ## Running tests using jest 
 
 You can execute your tests in the terminal by running the command :
- '''$npm run test'''
+ ```$npm run test```
 This command not only runs the tests but also generates a code coverage report. Since Jest is configured to operate in --watchAll mode, it will automatically run all tests whenever changes are detected. This feature allows you to see test results in real-time, eliminating the need to manually rerun the command after each change.
