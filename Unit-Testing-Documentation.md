@@ -24,7 +24,7 @@ project-root/
 ```
 ## Naming the files 
 
-The test directory should be \_\_tests\_\_, and the name of the test files should follow this format : <name_of_tested_file>-test.tsx
+The test directory should be \_\_tests\_\_, and the name of the test files should follow this format : <name_of_tested_component>-test.tsx
 The example directory tree above gives an example of the file name format
 
 ## Running tests using jest 
