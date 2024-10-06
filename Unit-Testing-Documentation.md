@@ -1,4 +1,7 @@
-### File organization
+## File organization
+
+The organization of the files for the unit testing should be similar to the bellow example : 
+
 ```
 project-root/
 ├── components/
