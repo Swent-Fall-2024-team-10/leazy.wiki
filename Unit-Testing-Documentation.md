@@ -1,6 +1,6 @@
 ## File organization
 
-The organization of the files for the unit testing should be similar to the bellow example and using the same naming convention, that is "<name_of_tested_file>-test.tsx": 
+The organization of the files for the unit testing should be similar to the bellow example : 
 
 ```
 project-root/
@@ -13,3 +13,8 @@ project-root/
     └── __tests__/
         └── index-test.tsx
 ```
+## Naming the files 
+
+The test directory should be __tests__, and the name of the test files should follow this format : <name_of_tested_file>-test.tsx
+The example directory tree above gives an example of the file name format
+
