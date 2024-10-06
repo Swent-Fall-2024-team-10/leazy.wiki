@@ -1,5 +1,5 @@
 ### File organization
-`
+```
 project-root/
 ├── components/
 │   ├── ThemedText.tsx
@@ -9,4 +9,4 @@ project-root/
     ├── index.tsx
     └── __tests__/
         └── index-test.tsx
-`
+```
