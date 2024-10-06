@@ -1,6 +1,6 @@
 ## File organization
 
-The organization of the files for the unit testing should be similar to the bellow example : 
+The organization of the files for the unit testing should be similar to the bellow example and using the same naming convention, that is "<name_of_tested_file>-test.tsx": 
 
 ```
 project-root/
