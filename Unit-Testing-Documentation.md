@@ -3,7 +3,6 @@ We should not use react-test-renderer or @types/react-test-renderer because it i
 - https://react.dev/warnings/react-test-renderer
 
 As recommended by React-team, we should use : 
-
 - [@testing-library/react](https://testing-library.com/docs/react-testing-library/intro/) 
 - [@testing-library/react-native](https://callstack.github.io/react-native-testing-library/docs/start/intro)
 
