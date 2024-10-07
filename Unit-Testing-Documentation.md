@@ -36,6 +36,7 @@ test('renders correctly', () => {
 });
 ```
 And you should have a test that now run using the testing library of react-native instead of a deprecated one
+You can find this example in the test_example folder
 
 ## File organization
 
