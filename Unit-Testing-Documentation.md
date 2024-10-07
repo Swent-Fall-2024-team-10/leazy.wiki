@@ -6,6 +6,36 @@ As recommended by React-team, we should use :
 - [@testing-library/react](https://testing-library.com/docs/react-testing-library/intro/) 
 - [@testing-library/react-native](https://callstack.github.io/react-native-testing-library/docs/start/intro)
 
+If at some points test examples that you would like to reproduce use one of the deprecated libraries you will have to make some changes by "renderer" calls to a call `render` from the `'@testing-library/react-native'` library
+
+let's take this example from jest : 
+
+```Typescript
+import React from 'react';
+import renderer from 'react-test-renderer';
+import Intro from '../Intro';
+
+test('renders correctly', () => {
+// They use renderer.create !! We can't do that because we don't use this library
+  const tree = renderer.create(<Intro />).toJSON();
+  expect(tree).toMatchSnapshot();
+});
+```
+Instead you should write :
+
+```Typescript
+import React from 'react';
+// Change the import 
+import { render } from '@testing-library/react-native';
+import Intro from '../Intro';
+
+test('renders correctly', () => {
+//  renderer.create to render() 
+  const tree = render(<Intro />).toJSON();
+  expect(tree).toMatchSnapshot();
+});
+```
+And you should have a test that now run using the testing library of react-native instead of a deprecated one
 
 ## File organization
 
