@@ -8,7 +8,7 @@ As recommended by React-team, we should use :
 
 If at some points test examples that you would like to reproduce use one of the deprecated libraries you will have to make some changes by "renderer" calls to a call `render` from the `'@testing-library/react-native'` library
 
-let's take this example from jest : 
+let's take this example from jest which use a deprecated library and fix it: 
 
 ```Typescript
 import React from 'react';
@@ -57,6 +57,71 @@ project-root/
 
 The test directory should be \_\_tests\_\_, and the name of the test files should follow this format : <name_of_tested_element>-test.tsx
 The example directory tree above gives an example of the file name format
+
+## Writing basic unit tests
+
+For this example we'll use a very basic component that has no props and we'll show the basic syntax of the testing library: 
+
+```Typescript
+import React from 'react'
+import {Text, View} from 'react-native';
+
+export default function UnitExample() {
+    return (
+        <View>
+            <Text> Hello Adrien! </Text>
+        </View>
+    )
+}
+```
+Now to write the test, can choose between two different ways of writing : 
+
+if we want to create only a single test we could write : 
+```Typescript
+test('Unit test basic example', 
+    () => {
+        // We use the render function in order to render the tested component
+        // and use the getByText function to get the text of the component
+        const { getByText } = render(<UnitExample />);
+        // Here we check if the text of the component is the one we expect
+        // The getByText function is such that first we need to initialize it
+        // with the render function, the value of getByText is the text of the component
+        // Then here by passing the text we expect, we check if the text of the component
+        // is the one we expect and using the toBeTruthy function we check the result of 
+        // getByText function which will return true if the text it has is the one we expect
+        expect(getByText('Hello Adrien!') ).toBeTruthy();
+    })
+```
+
+But since we might have more complicated components, we might want to group tests using `describe()` function from Jest :
+
+```Typescript
+describe('Unit test suite', () => {
+    //Here we would have put all the tests we want to run in the suite
+    test('Unit test basic example', () => {
+        const { getByText } = render(<UnitExample />);
+        expect(getByText('Hello Adrien!') ).toBeTruthy();
+    })
+
+    test('Unit test basic example 2', () => {
+        const { getByText } = render(<UnitExample />);
+        expect(getByText('Hello Adrien!') ).toBeTruthy();
+    })
+
+    // We could have added more tests in the suite if we wanted to
+})
+//Note that these two tests are the same, it is just an example of how to write tests suite
+```
+
+
+## Testing components with props
+
+
+## Testing functions and state changes
+
+
+## Snapshot testing
+
 
 ## Running tests using jest 
 
