@@ -102,6 +102,7 @@ Note :
 - If we had no props, it would be the same syntax but we would remove the props from the components, there is an easy example in the `/tests_examples` directory.
 
 ## Testing functions and state changes
+First we create a simple component that will be a button that increment a counter each time it is clicked.
 
 ```Typescript
 import React from 'react'
@@ -123,6 +124,10 @@ export default function SimpleCounter({baseValue}: SimpleCounterProps) {
     )
 }
 ```
+
+Then similarly as with the other tests, we create a test suite using `describe()`, and in it we define the tests.
+
+Now we use the `fireEvent.press()` to simulate a click on the button and then we just have to check that the value of the component is indeed the incremented counter 
 
 ```Typescript
 import React from 'react'
