@@ -43,7 +43,7 @@ You can find this example in the test_example folder
 The organization of the files for the unit testing should be similar to the bellow example : 
 
 ```
-project-root/
+project-example-root/
 ├── components/
 │   ├── ThemedText.tsx
 │   └── __tests__/
@@ -58,69 +58,107 @@ project-root/
 The test directory should be \_\_tests\_\_, and the name of the test files should follow this format : <name_of_tested_element>-test.tsx
 The example directory tree above gives an example of the file name format
 
-## Writing basic unit tests
+## Writing basic unit tests with or without props 
 
-For this example we'll use a very basic component that has no props and we'll show the basic syntax of the testing library: 
+For this example we'll use a basic component and we'll show the basic syntax of the testing library: 
 
 ```Typescript
 import React from 'react'
-import {Text, View} from 'react-native';
+import { View, Text} from 'react-native'
 
-export default function UnitExample() {
+interface GreetingProps {
+    name : String
+    isMorning : Boolean
+}
+
+export default function Greeting({name, isMorning} : GreetingProps) {
     return (
         <View>
-            <Text> Hello Adrien! </Text>
+            <Text> {isMorning ? 'Good Morning' : 'Good Afternoon'} {name}! </Text>
         </View>
     )
 }
 ```
-Now to write the test, can choose between two different ways of writing : 
+This example should create a component that display a greeting to the user and should be different depending on the time of the day
 
-if we want to create only a single test we could write : 
+Now we write the tests:
+Since there is multiple results we would like to test we will pack those in a test suite using `describe()` from the Jest library : 
 ```Typescript
-test('Unit test basic example', 
-    () => {
-        // We use the render function in order to render the tested component
-        // and use the getByText function to get the text of the component
-        const { getByText } = render(<UnitExample />);
-        // Here we check if the text of the component is the one we expect
-        // The getByText function is such that first we need to initialize it
-        // with the render function, the value of getByText is the text of the component
-        // Then here by passing the text we expect, we check if the text of the component
-        // is the one we expect and using the toBeTruthy function we check the result of 
-        // getByText function which will return true if the text it has is the one we expect
-        expect(getByText('Hello Adrien!') ).toBeTruthy();
-    })
+// This is similar to the way we test components without props
+describe("<Greeting />", () => {
+    test("Greeting renders correctly on the morning", () => {
+        const { getByText } = render(<Greeting name="Adrien" isMorning={true} />);
+        getByText("Good Morning, Adrien!");
+    });
+
+    test("Greeting renders correctly on the afternoon", () => {
+        const { getByText } = render(<Greeting name="Adrien" isMorning={false} />);
+        getByText("Good Afternoon, Adrien!");
+    });
+});
 ```
-
-But since we might have more complicated components, we might want to group tests using `describe()` function from Jest :
-
-```Typescript
-describe('Unit test suite', () => {
-    //Here we would have put all the tests we want to run in the suite
-    test('Unit test basic example', () => {
-        const { getByText } = render(<UnitExample />);
-        expect(getByText('Hello Adrien!') ).toBeTruthy();
-    })
-
-    test('Unit test basic example 2', () => {
-        const { getByText } = render(<UnitExample />);
-        expect(getByText('Hello Adrien!') ).toBeTruthy();
-    })
-
-    // We could have added more tests in the suite if we wanted to
-})
-//Note that these two tests are the same, it is just an example of how to write tests suite
-```
-
-
-## Testing components with props
-Since the components will often have props, here's how we can test those type of components : 
+Note : 
+- that we could have created single tests by removing the call to `describe` if we wanted. But since we're testing the same functionality of one component, it make sense to group them together.
+- If we had no props, it would be the same syntax but we would remove the props from the components, there is an easy example in the `/tests_examples` directory.
 
 ## Testing functions and state changes
 
+```Typescript
+import React from 'react'
+import {View, Text, Button} from 'react-native'
+import { useState } from 'react'
+
+interface SimpleCounterProps {
+    baseValue : number
+}
+
+// This component is a simple counter that increments the count when the button is pressed
+export default function SimpleCounter({baseValue}: SimpleCounterProps) {
+    const [count, setCount] = useState(baseValue)
+    return (
+        <View>
+            <Text>{count}</Text>
+            <Button title="Increment" onPress={() => setCount(count + 1)} />
+        </View>
+    )
+}
+```
+
+```Typescript
+import React from 'react'
+import { render, fireEvent } from '@testing-library/react-native'
+import SimpleCounter from '../ExampleWithState'
+
+// This simple test shows how to test a component that uses the useState hook 
+// with the example of a button that increments a counter
+describe('SimpleCounter', () => {
+    test('base value should be the argument', () => {
+        const { getByText } = render(<SimpleCounter baseValue={2} />)
+        expect(getByText('2')).toBeTruthy()
+    })
+
+    test('increment button should increment the count', () => {
+        const { getByText } = render(<SimpleCounter baseValue={0} />)
+        expect(getByText('0')).toBeTruthy()
+
+        fireEvent.press(getByText('Increment'))
+        expect(getByText('1')).toBeTruthy()
+
+        for (let i = 0; i < 5; i++) {
+            fireEvent.press(getByText('Increment'))
+        }
+        expect(getByText('6')).toBeTruthy()
+    })
+})
+```
 
 ## Snapshot testing
+
+Snapshot testing with Jest is a way to do regression testing and catch unwanted changes, this kind of tests are good if you have a component that should not change much, because otherwise you will need to update the snapshot test regularly.
+
+- On the first run of your snapshot test, the component will be converted into a string format and saved in a __snapshot__ folder it is a representation of the rendered component with all the relevant structure and attributes.
+- In subsequent test run, the current output will be compared with the snapshot.
+
 
 
 ## Running tests using jest 
