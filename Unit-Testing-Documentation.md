@@ -115,7 +115,7 @@ describe('Unit test suite', () => {
 
 
 ## Testing components with props
-
+Since the components will often have props, here's how we can test those type of components : 
 
 ## Testing functions and state changes
 
