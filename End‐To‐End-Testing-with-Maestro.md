@@ -93,7 +93,7 @@ In this example, we'll test a navigation flow where the user:
 4. Taps on "Report."
 5. Submits a form with issue details.
 
-Test flow file (flow.yml):
+Test flow file (flow.yaml):
 
 ``` Yaml
 appId: "com.swent.leazy"
@@ -122,7 +122,7 @@ appId: "com.swent.leazy"
 
 You can run your Maestro test locally using the following command on a new tab:
 
-`$ maestro test flow.yml`
+`$ maestro test flow.yaml`
 
 After starting the app by doing this command : 
 
