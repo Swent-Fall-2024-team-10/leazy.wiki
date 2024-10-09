@@ -41,7 +41,7 @@ For iOS: Add `ios.bundleIdentifier` in `app.json`.
 For Android: Add `android.package` in `app.json`.
 Example app.json:
 
-```
+```json
 {
   "expo": {
     "name": "leazy",
@@ -95,7 +95,7 @@ In this example, we'll test a navigation flow where the user:
 
 Test flow file (flow.yml):
 
-``` 
+``` Yaml
 appId: "com.swent.leazy"
 ---
 - launchApp
@@ -132,20 +132,20 @@ After starting the app by doing this command :
 ## Using Test IDs
 To make your flows less dependent on UI text and more flexible across different languages or environments, you can use test IDs for selecting UI elements.
 
-```
+```Typescript
 <TouchableOpacity testID='go-back-button' style={styles.backButton} onPress={() => navigation.goBack()}>
         <Ionicons name="arrow-back" size={24} color="black" />
         <Text style={styles.backButtonText}>Back</Text>
       </TouchableOpacity>
 ```
 
-```
+```Typescript
 <Button title="Sign in" testID="signInButton" onPress={handleSignIn} />
  ```
 
 Then, in your Maestro flow: 
 
-``` 
+``` yaml
 - tapOn:
     id: "signInButton"
 ```
@@ -155,7 +155,7 @@ Then, in your Maestro flow:
 ### 1. Random Inputs
 Maestro can generate random text, emails, and numbers, which is useful for testing forms:
 
-```
+```yaml
 - inputRandomText
 - inputRandomEmail
 - inputRandomNumber
@@ -166,7 +166,7 @@ Maestro can generate random text, emails, and numbers, which is useful for testi
 Use assertions to check if elements are visible or if certain conditions are met. For example, verifying if a success message appears:
 
 
-``` 
+``` yaml
 - assertVisible: "Sign in successfully"
 
 ```
@@ -174,7 +174,7 @@ Use assertions to check if elements are visible or if certain conditions are met
 ### 3. Nested Flows
 You can reuse common steps (like logging in) by creating nested flows:
 
-``` 
+``` yaml
 # sign-in-subflow.yaml
 appId: com.example.app
 ---
