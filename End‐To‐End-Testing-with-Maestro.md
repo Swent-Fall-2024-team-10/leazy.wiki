@@ -82,7 +82,7 @@ Example app.json:
 Ensure that you have the bundle identifier and package defined as Maestro uses them to launch the app for testing.
 
 ## 3. Creating a Test Flow
-You can write Maestro flows in a YAML file that defines each step of the user interaction.
+You can write Maestro flows in a YAML file that defines each step of the user interaction. (create a flow.yml file in the root of the project)
 
 Example Workflow: Testing Navigation and Form Submission
 In this example, we'll test a navigation flow where the user:
@@ -122,7 +122,7 @@ appId: "com.swent.leazy"
 
 You can run your Maestro test locally using the following command on a new tab:
 
-`$ maestro test flow.yaml`
+`$ maestro test flow.yml`
 
 After starting the app by doing this command : 
 
@@ -131,6 +131,7 @@ After starting the app by doing this command :
 
 ## Using Test IDs
 To make your flows less dependent on UI text and more flexible across different languages or environments, you can use test IDs for selecting UI elements.
+
 
 ```Typescript
 <TouchableOpacity testID='go-back-button' style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -149,6 +150,27 @@ Then, in your Maestro flow:
 - tapOn:
     id: "signInButton"
 ```
+
+Or you can use directly the title of the button : 
+
+```Typescript
+<Button
+          title="Go to Settings"
+          onPress={() => navigation.navigate('Settings')} // Navigate to Settings
+        />
+```
+
+Also if you are stuck on how to interact with button that do not exist on the code (I had this problem where I couldn't find the navigation button), you can use the command `$ maestro studio` after launching your simulator. 
+
+It will allow you to visually select UI elements in order to receive suggestions on how to interact with the element in your Flow
+
+Maestro Studio automatically generates examples of how you can interact with the selected element in your Flows. You can double click on the example to execute it directly, or use the hotkeys to copy it to the clipboard or open the relevant documentation
+
+![image](https://github.com/user-attachments/assets/953cb821-20e7-4aea-be88-bee093e059f0)
+
+![image](https://github.com/user-attachments/assets/41f8dd43-8df0-4b6e-9960-2c34d117a3ee)
+
+![image](https://github.com/user-attachments/assets/fcea3c44-769b-47ca-a496-38fc8f95f276)
 
 
 ## Advanced Maestro Features
