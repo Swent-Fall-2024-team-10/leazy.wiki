@@ -79,10 +79,10 @@ export default function Greeting({name, isMorning} : GreetingProps) {
     )
 }
 ```
-This example should create a component that display a greeting to the user and should be different depending on the time of the day
+This example should create a component that display a greeting to the user and should be different depending on the time of the day.
 
-Now we write the tests:
-Since there is multiple results we would like to test we will pack those in a test suite using `describe()` from the Jest library : 
+Now we write the tests:\
+Since there are multiple results we would like to test, we will pack those in a test suite using `describe()` from the Jest library : 
 ```Typescript
 // This is similar to the way we test components without props
 describe("<Greeting />", () => {
