@@ -6,9 +6,9 @@ As recommended by React-team, we should use :
 - [@testing-library/react](https://testing-library.com/docs/react-testing-library/intro/) 
 - [@testing-library/react-native](https://callstack.github.io/react-native-testing-library/docs/start/intro)
 
-If at some points test examples that you would like to reproduce use one of the deprecated libraries you will have to make some changes by "renderer" calls to a call `render` from the `'@testing-library/react-native'` library
+If at some points test examples that you would like to reproduce use one of the deprecated libraries you will have to make some changes by "renderer" calls to a call `render` from the `'@testing-library/react-native'` library.
 
-let's take this example from jest which use a deprecated library and fix it: 
+Let's take this example from Jest which uses a deprecated library and fix it: 
 
 ```Typescript
 import React from 'react';
@@ -21,7 +21,7 @@ test('renders correctly', () => {
   expect(tree).toMatchSnapshot();
 });
 ```
-Instead you should write :
+Instead, you should write :
 
 ```Typescript
 import React from 'react';
@@ -35,12 +35,12 @@ test('renders correctly', () => {
   expect(tree).toMatchSnapshot();
 });
 ```
-And you should have a test that now run using the testing library of react-native instead of a deprecated one
-You can find this example in the test_example folder
+And you should have a test that now run using the testing library of react-native instead of a deprecated one.
+You can find this example in the `test_example` folder.
 
 ## File organization
 
-The organization of the files for the unit testing should be similar to the bellow example : 
+The organization of the files for the unit testing should be similar to the below example : 
 
 ```
 project-example-root/
@@ -55,7 +55,7 @@ project-example-root/
 ```
 ## Naming the files 
 
-The test directory should be \_\_tests\_\_, and the name of the test files should follow this format : <name_of_tested_element>-test.tsx
+The test directory should be `__tests__`, and the name of the test files should follow this format : `<name_of_tested_element>-test.tsx`
 The example directory tree above gives an example of the file name format
 
 ## Writing basic unit tests with or without props 
@@ -97,8 +97,8 @@ describe("<Greeting />", () => {
     });
 });
 ```
-Note : 
-- that we could have created single tests by removing the call to `describe` if we wanted. But since we're testing the same functionality of one component, it make sense to group them together.
+Note: 
+- that we could have created single tests by removing the call to `describe` if we wanted. But since we're testing the same functionality of one component, it makes sense to group them together.
 - If we had no props, it would be the same syntax but we would remove the props from the components, there is an easy example in the `/tests_examples` directory.
 
 ## Testing functions and state changes
@@ -166,7 +166,7 @@ Snapshot testing with Jest is a way to do regression testing and catch unwanted 
 
 
 
-## Running tests using jest 
+## Running tests using Jest 
 
 You can execute your tests in the terminal by running the command :
 ```bash
