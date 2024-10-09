@@ -237,7 +237,7 @@ Maestro provides a flexible and powerful way to write end-to-end tests for React
 
 Make sure to use test IDs for more reliable testing and take advantage of nested flows to reduce code duplication in your tests.
 
-Let me know if you'd like more details or examples for your specific project setup!
+I will do a demo for you on Thursday so that you'll be able to visualise everything
 
 
 
