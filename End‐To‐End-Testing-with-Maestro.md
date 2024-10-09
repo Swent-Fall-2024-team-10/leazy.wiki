@@ -145,7 +145,7 @@ To make your flows less dependent on UI text and more flexible across different 
 
 Then, in your Maestro flow: 
 
-``` yaml
+``` Yaml
 - tapOn:
     id: "signInButton"
 ```
@@ -155,7 +155,7 @@ Then, in your Maestro flow:
 ### 1. Random Inputs
 Maestro can generate random text, emails, and numbers, which is useful for testing forms:
 
-```yaml
+```Yaml
 - inputRandomText
 - inputRandomEmail
 - inputRandomNumber
@@ -166,7 +166,7 @@ Maestro can generate random text, emails, and numbers, which is useful for testi
 Use assertions to check if elements are visible or if certain conditions are met. For example, verifying if a success message appears:
 
 
-``` yaml
+``` Yaml
 - assertVisible: "Sign in successfully"
 
 ```
@@ -174,7 +174,7 @@ Use assertions to check if elements are visible or if certain conditions are met
 ### 3. Nested Flows
 You can reuse common steps (like logging in) by creating nested flows:
 
-``` yaml
+``` Yaml
 # sign-in-subflow.yaml
 appId: com.example.app
 ---
