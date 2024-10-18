@@ -1,0 +1,1 @@
+build apk of the app[.apk](https://expo.dev/accounts/shinski/projects/leazy/builds/afe39bc2-b771-4abb-a16e-8a8a17f400b4)
